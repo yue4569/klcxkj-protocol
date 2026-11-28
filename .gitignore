@@ -20,3 +20,7 @@ dex/
 mitm/
 *.apk
 *.so
+
+# 本机推送用的临时配置与脚本
+.gitconfig-local
+push-to-github.bat
