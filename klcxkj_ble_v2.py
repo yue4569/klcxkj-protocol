@@ -205,10 +205,27 @@ class MeterSession:
     async def __aenter__(self):
         from bleak import BleakClient
 
-        self.client = BleakClient(self.address, timeout=25.0)
-        await self.client.__aenter__()
-        self.log(f"[+] 已连接 {self.address}")
+        # 直接按地址连接（不预扫描 —— 有的设备不广播但可直连）。
+        # 失败时把 bleak 的原始异常翻译成人话。
+        try:
+            self.client = BleakClient(self.address, timeout=25.0)
+            await self.client.__aenter__()
+        except Exception as e:
+            name = type(e).__name__
+            if "BluetoothNotAvailable" in name:
+                raise SystemExit("蓝牙未打开：请先打开电脑的蓝牙开关再试")
+            if "BluetoothNotSupported" in name:
+                raise SystemExit("这台电脑不支持蓝牙低功耗（BLE）")
+            if name in ("TimeoutError", "BleakError"):
+                raise SystemExit(
+                    f"连不上设备 {self.address}\n"
+                    "  1. 确认水表在附近、已通电\n"
+                    "  2. 官方 App 是否正占用着它（蓝牙只允许一个连接），关掉 App 再试\n"
+                    f"  3. MAC 是否填对（当前 KLCXKJ_DEVICE_MAC = {self.address}）"
+                )
+            raise
 
+        self.log(f"[+] 已连接 {self.address}")
         await self.client.start_notify(NOTIFY_UUID, self._on_notify)
         self.log(f"[+] 订阅 {NOTIFY_UUID[-12:]} (FF01)")
         await asyncio.sleep(0.5)
