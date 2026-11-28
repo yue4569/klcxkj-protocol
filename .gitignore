@@ -1,0 +1,22 @@
+# 本地凭据，绝不要提交
+session.json
+device.json
+cloud_log.txt
+*.log
+ptmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv*/
+
+# 逆向产物
+apk_libs/
+objs/
+objs_arm64/
+gh*/
+dex/
+mitm/
+*.apk
+*.so
