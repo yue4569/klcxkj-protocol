@@ -420,9 +420,7 @@ adb shell pm clear com.klcxkj.zqxy
 | **`qzx_full.py`** | **完整流程：login / info / status / open / close** |
 | `settle_upload.py` | 采集 + 上传 + 写回（补结算） |
 | `close_settle.py` | 关阀 + 重连 + 结算完整闭环 |
-| `write_back.py` | 单独 0x86 写回 |
-| `settle.py` | 采集并解析消费数据（只读） |
-| `debug/` | 历史探测脚本与失败记录 |
+| `settle.py` | 只读：采集并解析消费数据（不上传） |
 
 ### 自检
 

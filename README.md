@@ -62,6 +62,9 @@ python qzx_full.py open
 
 # 5. 关阀 + 结算 + 清账
 python close_settle.py
+
+# 可选：只看消费数据，不上传（安全，不产生订单）
+python settle.py
 ```
 
 自检（对照官方真机抓包，不需要设备）：
@@ -216,6 +219,7 @@ plain = AES_ECB_PKCS5(key=b"20210118klcx@002").decrypt(raw)
 | `qzx_full.py` | 完整流程：`login` / `info` / `status` / `open` / `close` |
 | `settle_upload.py` | 采集 + 上传 + 写回的补结算脚本 |
 | `close_settle.py` | 关阀 + 重连 + 结算完整闭环 |
+| `settle.py` | 只读：采集并解析消费数据（不上传，安全） |
 | `PROTOCOL.md` | 完整技术报告（含失败路径存档） |
 | `requirements.txt` | 依赖清单 |
 | `LICENSE` | MIT |

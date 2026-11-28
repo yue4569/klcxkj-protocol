@@ -34,7 +34,11 @@ ADDR = os.environ.get("KLCXKJ_DEVICE_MAC", "C0:15:83:00:00:01")  # 改成你自�
 HERE = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_OK = {0, 206, 209}
 
-SESS = json.load(open(os.path.join(HERE, "session.json"), encoding="utf-8"))
+try:
+    SESS = json.load(open(os.path.join(HERE, "session.json"), encoding="utf-8"))
+except FileNotFoundError:
+    print("没有 session.json，先跑 `python qzx_full.py login` 登录")
+    sys.exit(2)
 
 
 def md5(s: str) -> str:
